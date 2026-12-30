@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "GitHub Workflow Expression",
+  "scopeName": "inline.github.expression",
+  "injectTo": ["source.yaml", "source.yml", "source.shell", "source.powershell", "source.batchfile"],
+  "patterns": [
+    {
+      "name": "meta.expression.github",
+      "begin": "\\$\\{\\{",
+      "beginCaptures": { "0": { "name": "keyword.operator.expression.github" } },
+      "end": "\\}\\}",
+      "endCaptures": { "0": { "name": "keyword.operator.expression.github" } },
+      "patterns": [
+        { "name": "string.quoted.single.github", "match": "'[^']*'" },
+        { "name": "constant.language.github", "match": "(?i)\\b(true|false|null)\\b" },
+        { "name": "entity.name.function.github", "match": "[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()" },
+        { "name": "variable.other.property.github", "match": "[A-Za-z_][A-Za-z0-9_.]*" }
+      ]
+    }
+  ]
+}

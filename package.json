@@ -1,0 +1,264 @@
+{
+  "name": "simsforce",
+  "displayName": "SimSForce",
+  "description": "Salesforce CLI actions, Apex/SOQL highlighting and completion, and Go to Definition for Apex and LWC in VS Code.",
+  "version": "0.1.1",
+  "publisher": "smartmen",
+  "icon": "icons/simsforce-icon.png",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SmartMenSoftwares/SimSForce.git"
+  },
+  "homepage": "https://github.com/SmartMenSoftwares/SimSForce#readme",
+  "bugs": {
+    "url": "https://github.com/SmartMenSoftwares/SimSForce/issues"
+  },
+  "qna": "https://github.com/SmartMenSoftwares/SimSForce/issues",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "salesforce",
+    "apex",
+    "soql",
+    "lwc",
+    "sfdx",
+    "sf cli"
+  ],
+  "galleryBanner": {
+    "color": "#0B5FFF",
+    "theme": "dark"
+  },
+  "markdown": "github",
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:sfdx-project.json"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "apex",
+        "aliases": ["Apex", "apex"],
+        "extensions": [".cls", ".trigger", ".apex"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/apex.svg",
+          "dark": "./icons/apex.svg"
+        }
+      },
+      {
+        "id": "soql",
+        "aliases": ["SOQL", "Salesforce SOQL"],
+        "extensions": [".soql"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "apex",
+        "scopeName": "source.apex",
+        "path": "./syntaxes/apex.tmLanguage.json"
+      },
+      {
+        "language": "soql",
+        "scopeName": "source.soql",
+        "path": "./syntaxes/soql.tmLanguage.json"
+      },
+      {
+        "scopeName": "inline.salesforce.expression",
+        "path": "./syntaxes/salesforce-expression.tmLanguage.json",
+        "injectTo": ["text.html", "source.css", "source.js", "source.ts"]
+      },
+      {
+        "scopeName": "inline.github.expression",
+        "path": "./syntaxes/github-expression.tmLanguage.json",
+        "injectTo": ["source.yaml", "source.yml", "source.shell", "source.powershell", "source.batchfile"]
+      }
+    ],
+    "commands": [
+      { "command": "simsforce.newApexClass", "title": "Apex Class...", "category": "SF: New" },
+      { "command": "simsforce.newApexTest", "title": "Apex Test Class...", "category": "SF: New" },
+      { "command": "simsforce.newTrigger", "title": "Apex Trigger...", "category": "SF: New" },
+      { "command": "simsforce.newLwc", "title": "Lightning Web Component...", "category": "SF: New" },
+      { "command": "simsforce.newAura", "title": "Aura Component...", "category": "SF: New" },
+      { "command": "simsforce.newPage", "title": "Visualforce Page...", "category": "SF: New" },
+      { "command": "simsforce.newVfComponent", "title": "Visualforce Component...", "category": "SF: New" },
+      { "command": "simsforce.newQuery", "title": "SOQL Query...", "category": "SF: New" },
+      { "command": "simsforce.executeAnonymous", "title": "Execute Anonymous...", "category": "SF: New" },
+      { "command": "simsforce.newProject", "title": "Salesforce Project...", "category": "SF: New" },
+      { "command": "simsforce.execute", "title": "SF: Execute" },
+      { "command": "simsforce.deploy", "title": "SF: Deploy" },
+      { "command": "simsforce.retrieve", "title": "SF: Retrieve" },
+      { "command": "simsforce.diff", "title": "SF: Diff" },
+      { "command": "simsforce.runTest", "title": "SF: Run Test" },
+      { "command": "simsforce.deleteSource", "title": "SF: Delete" },
+      {
+        "command": "simsforce.openOrg",
+        "title": "SF: Open",
+        "icon": {
+          "light": "./icons/openOrg.svg",
+          "dark": "./icons/openOrg_dark.svg"
+        }
+      },
+      { "command": "simsforce.switchOrg", "title": "SF: Switch Org" },
+      { "command": "simsforce.refreshOrgs", "title": "SF: Refresh Org List" },
+      { "command": "simsforce.showOutput", "title": "Show Output", "category": "SF" },
+      { "command": "simsforce.newMenu", "title": "SF: New" }
+    ],
+    "submenus": [
+      { "id": "simsforce.newMenu", "label": "SF: New" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "submenu": "simsforce.newMenu", "group": "simsforce@1" },
+        { "command": "simsforce.execute", "group": "simsforce@2", "when": "resourceExtname == .apex || resourceExtname == .soql" },
+        { "command": "simsforce.deploy", "group": "simsforce@3" },
+        { "command": "simsforce.retrieve", "group": "simsforce@4" },
+        { "command": "simsforce.diff", "group": "simsforce@5" },
+        { "command": "simsforce.runTest", "group": "simsforce@6", "when": "resourceExtname == .cls" },
+        { "command": "simsforce.deleteSource", "group": "simsforce@7" }
+      ],
+      "editor/context": [
+        { "submenu": "simsforce.newMenu", "group": "simsforce@1" },
+        { "command": "simsforce.execute", "group": "simsforce@2", "when": "resourceExtname == .apex || resourceExtname == .soql" },
+        { "command": "simsforce.deploy", "group": "simsforce@3" },
+        { "command": "simsforce.retrieve", "group": "simsforce@4" },
+        { "command": "simsforce.diff", "group": "simsforce@5" },
+        { "command": "simsforce.runTest", "group": "simsforce@6", "when": "resourceExtname == .cls" },
+        { "command": "simsforce.deleteSource", "group": "simsforce@7" }
+      ],
+      "simsforce.newMenu": [
+        { "command": "simsforce.newApexClass", "group": "1_new@1" },
+        { "command": "simsforce.newApexTest", "group": "1_new@2" },
+        { "command": "simsforce.newTrigger", "group": "1_new@3" },
+        { "command": "simsforce.newLwc", "group": "1_new@4" },
+        { "command": "simsforce.newAura", "group": "1_new@5" },
+        { "command": "simsforce.newPage", "group": "1_new@6" },
+        { "command": "simsforce.newVfComponent", "group": "1_new@7" },
+        { "command": "simsforce.newQuery", "group": "2_script@1" },
+        { "command": "simsforce.executeAnonymous", "group": "2_script@2" },
+        { "command": "simsforce.newProject", "group": "3_project@1" }
+      ],
+      "commandPalette": [
+        { "command": "simsforce.execute", "when": "resourceExtname == .apex || resourceExtname == .soql" },
+        { "command": "simsforce.runTest", "when": "resourceExtname == .cls" }
+      ]
+    },
+    "configuration": {
+      "title": "SimSForce",
+      "properties": {
+        "simsforce.sfCommand": {
+          "type": "string",
+          "default": "sf",
+          "description": "Salesforce CLI executable used by SF: commands (sf.cmd is used automatically on Windows)."
+        }
+      }
+    },
+    "semanticTokenTypes": [
+      { "id": "apexKeyword", "superType": "keyword", "description": "Apex keyword" },
+      { "id": "apexControl", "superType": "keyword" },
+      { "id": "apexType", "superType": "type" },
+      { "id": "apexCollection", "superType": "type" },
+      { "id": "apexDml", "superType": "keyword" },
+      { "id": "apexSoql", "superType": "operator" },
+      { "id": "apexPlatform", "superType": "class" },
+      { "id": "apexAnnotation", "superType": "keyword" },
+      { "id": "apexLiteral", "superType": "keyword" },
+      { "id": "apexConstant", "superType": "number" },
+      { "id": "apexCustomObject", "superType": "class" },
+      { "id": "apexField", "superType": "variable" },
+      { "id": "apexQueryField", "superType": "variable" },
+      { "id": "apexMethodCall", "superType": "function" },
+      { "id": "apexClassName", "superType": "class" },
+      { "id": "apexIdentifier", "superType": "variable" },
+      { "id": "apexString", "superType": "string" },
+      { "id": "apexNumber", "superType": "number" },
+      { "id": "apexLineComment", "superType": "comment" },
+      { "id": "apexBlockComment", "superType": "comment" },
+      { "id": "apexOperator", "superType": "operator" },
+      { "id": "sfExpressionDelimiter", "superType": "keyword" },
+      { "id": "sfExpressionString", "superType": "string" },
+      { "id": "sfExpressionNumber", "superType": "number" },
+      { "id": "sfExpressionFunction", "superType": "function" },
+      { "id": "sfExpressionField", "superType": "variable" },
+      { "id": "ghExpressionDelimiter", "superType": "keyword" },
+      { "id": "ghExpressionField", "superType": "variable" }
+    ],
+    "semanticTokenScopes": [
+      {
+        "scopes": {
+          "apexKeyword": ["storage.type", "keyword"],
+          "apexControl": ["keyword.control"],
+          "apexType": ["storage.type", "support.type"],
+          "apexCollection": ["constant.character.escape", "entity.name.tag"],
+          "apexDml": ["keyword.control"],
+          "apexSoql": ["keyword.operator", "meta.template.expression"],
+          "apexPlatform": ["support.class", "entity.name.type"],
+          "apexAnnotation": ["entity.name.tag", "storage.type"],
+          "apexLiteral": ["storage.type", "constant.language"],
+          "apexConstant": ["constant.numeric"],
+          "apexCustomObject": ["support.class", "entity.name.type"],
+          "apexField": ["variable.other.constant"],
+          "apexQueryField": ["storage.type", "keyword"],
+          "apexMethodCall": ["entity.name.function"],
+          "apexClassName": ["support.class", "entity.name.type"],
+          "apexIdentifier": ["variable.other.readwrite", "variable"],
+          "apexString": ["string"],
+          "apexNumber": ["constant.numeric"],
+          "apexLineComment": ["comment.line"],
+          "apexBlockComment": ["comment.block"],
+          "apexOperator": ["keyword.operator"],
+          "sfExpressionDelimiter": ["keyword.control"],
+          "sfExpressionString": ["string"],
+          "sfExpressionNumber": ["constant.numeric"],
+          "sfExpressionFunction": ["entity.name.function"],
+          "sfExpressionField": ["variable.other.constant"],
+          "ghExpressionDelimiter": ["keyword.control"],
+          "ghExpressionField": ["variable.other.readwrite"]
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "files.associations": {
+        "*.cmp": "html",
+        "*.app": "html",
+        "*.evt": "html",
+        "*.intf": "html",
+        "*.design": "html",
+        "*.auradoc": "html",
+        "*.tokens": "html",
+        "*.page": "html",
+        "*.component": "html",
+        "*.email": "html"
+      },
+      "[apex]": {
+        "editor.wordBasedSuggestions": "off"
+      },
+      "[soql]": {
+        "editor.wordBasedSuggestions": "off"
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "clean": "node -e \"require('fs').rmSync('out',{recursive:true,force:true})\"",
+    "compile": "npm run clean && tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "node ./out/test/runTests.js",
+    "package": "npx @vscode/vsce@2.26.1 package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.96.0",
+    "typescript": "^5.4.5"
+  }
+}

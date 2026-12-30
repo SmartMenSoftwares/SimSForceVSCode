@@ -1,0 +1,30 @@
+global class Limits {
+    global static Integer getAggregateQueries() {}
+    global static Integer getLimitAggregateQueries() {}
+    global static Integer getAsyncCalls() {}
+    global static Integer getLimitAsyncCalls() {}
+    global static Integer getCallouts() {}
+    global static Integer getLimitCallouts() {}
+    global static Integer getCpuTime() {}
+    global static Integer getLimitCpuTime() {}
+    global static Integer getDmlRows() {}
+    global static Integer getLimitDmlRows() {}
+    global static Integer getDmlStatements() {}
+    global static Integer getLimitDmlStatements() {}
+    global static Integer getEmailInvocations() {}
+    global static Integer getLimitEmailInvocations() {}
+    global static Integer getFutureCalls() {}
+    global static Integer getLimitFutureCalls() {}
+    global static Integer getHeapSize() {}
+    global static Integer getLimitHeapSize() {}
+    global static Integer getMobilePushApexCalls() {}
+    global static Integer getLimitMobilePushApexCalls() {}
+    global static Integer getQueries() {}
+    global static Integer getLimitQueries() {}
+    global static Integer getQueryLocatorRows() {}
+    global static Integer getLimitQueryLocatorRows() {}
+    global static Integer getQueueableJobs() {}
+    global static Integer getLimitQueueableJobs() {}
+    global static Integer getSoslQueries() {}
+    global static Integer getLimitSoslQueries() {}
+}

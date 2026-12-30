@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Salesforce Expression",
+  "scopeName": "inline.salesforce.expression",
+  "injectTo": ["text.html", "source.css", "source.js", "source.ts"],
+  "patterns": [
+    {
+      "name": "meta.expression.salesforce",
+      "begin": "\\{[!#]",
+      "beginCaptures": { "0": { "name": "keyword.operator.expression.salesforce" } },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "keyword.operator.expression.salesforce" } },
+      "patterns": [
+        { "name": "string.quoted.single.salesforce", "match": "'[^']*'" },
+        { "name": "string.quoted.double.salesforce", "match": "\"[^\"]*\"" },
+        { "name": "constant.numeric.salesforce", "match": "\\b[0-9]+(\\.[0-9]+)?\\b" },
+        { "name": "constant.language.salesforce", "match": "(?i)\\b(true|false|null)\\b" },
+        { "name": "entity.name.function.salesforce", "match": "[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()" },
+        { "name": "variable.other.property.salesforce", "match": "[$\\w]+" }
+      ]
+    }
+  ]
+}

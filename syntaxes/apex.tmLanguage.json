@@ -1,0 +1,116 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Apex",
+  "scopeName": "source.apex",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#annotations" },
+    { "include": "#numbers" },
+    { "include": "#control" },
+    { "include": "#keywords" },
+    { "include": "#collections" },
+    { "include": "#platform" },
+    { "include": "#custom" },
+    { "include": "#constants" },
+    { "include": "#types" },
+    { "include": "#identifiers" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.apex", "match": "//.*$" },
+        { "name": "comment.block.apex", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.apex",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            { "name": "constant.character.escape.apex", "match": "\\\\." },
+            { "name": "constant.character.escape.apex", "match": "''" }
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "patterns": [
+        { "name": "entity.name.type.annotation.apex", "match": "@[A-Za-z_][A-Za-z0-9_]*" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.apex", "match": "\\b[0-9]+(\\.[0-9]+)?[LlDd]?\\b" }
+      ]
+    },
+    "control": {
+      "patterns": [
+        {
+          "name": "keyword.control.apex",
+          "match": "(?i)\\b(break|catch|continue|do|else|finally|for|if|new|return|switch|system_mode|throw|try|user_mode|when|while|insert|update|delete|upsert|merge|undelete)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.apex",
+          "match": "(?i)\\b(abstract|after|before|class|enum|extends|final|global|implements|inherited|instanceof|interface|on|override|private|protected|public|sharing|static|super|testmethod|this|transient|trigger|virtual|void|webservice|with|without)\\b"
+        },
+        {
+          "name": "constant.language.apex",
+          "match": "(?i)\\b(null|true|false)\\b"
+        }
+      ]
+    },
+    "collections": {
+      "patterns": [
+        { "name": "entity.name.type.apex", "match": "(?i)\\b(List|Set|Map)\\b" }
+      ]
+    },
+    "platform": {
+      "patterns": [
+        {
+          "name": "support.class.apex",
+          "match": "(?i)\\b(System|Database|Schema|Test|ApexPages|Limits|Math|Json|Http|HttpRequest|HttpResponse|UserInfo|Messaging|Approval|Crypto|EncodingUtil|EventBus|Search|Flow|Auth|Cache)\\b"
+        }
+      ]
+    },
+    "custom": {
+      "patterns": [
+        {
+          "name": "support.class.custom.apex",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(__c|__r|__mdt|__e|__x|__b|__kav|__share|__history|__feed|__pc|__pr)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        { "name": "constant.numeric.constant.apex", "match": "\\b[A-Z][A-Z0-9_]{1,}\\b" }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.apex",
+          "match": "(?i)\\b(Blob|Boolean|Date|Datetime|Decimal|Double|Exception|Id|Integer|Long|Object|SObject|SObjectType|String|Time)\\b"
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        { "name": "entity.name.type.class.apex", "match": "\\b[A-Z][A-Za-z0-9_]*\\b" },
+        { "name": "variable.apex", "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b" }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        { "name": "keyword.operator.apex", "match": "[=<>!+\\-*/%&|^~?:,;\\.\\(\\)\\[\\]\\{\\}]" }
+      ]
+    }
+  }
+}
