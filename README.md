@@ -112,7 +112,7 @@ Run these from the extension root:
 | `npm test` | Runs the test suite (uses a lightweight `vscode` API mock in Node) |
 | `npm run package` | Creates `simsforce-<version>.vsix` with `@vscode/vsce` |
 
-`@vscode/vsce` needs Node 20+; run `nvm use 24` first if your default Node is older.
+`@vscode/vsce` needs Node 20+ (the default here is Node 24).
 
 ## Limitations
 
